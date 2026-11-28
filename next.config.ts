@@ -10,26 +10,64 @@ const siteUrl = resolveSiteUrl();
 const isPublicOrigin = /^https:\/\//.test(siteUrl) && !/\.vercel\.app$/.test(new URL(siteUrl).hostname);
 const canonicalHost = isVercelProduction() || (!process.env.VERCEL && isPublicOrigin);
 
-// Analytics hosts are only allowed when an ID is configured (see src/components/analytics).
-const analytics = Boolean(process.env.NEXT_PUBLIC_GA_ID || process.env.NEXT_PUBLIC_GTM_ID);
-const gaScript = analytics ? " https://www.googletagmanager.com" : "";
-const gaConnect = analytics ? " https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com" : "";
-const gaFrame = analytics ? " https://www.googletagmanager.com" : "";
+// Allow marketing & analytics platforms controlled from Admin → SEO → Marketing & tags.
+const marketingScriptHosts = [
+  "https://www.googletagmanager.com",
+  "https://*.googletagmanager.com",
+  "https://www.google-analytics.com",
+  "https://www.googleadservices.com",
+  "https://googleads.g.doubleclick.net",
+  "https://connect.facebook.net",
+  "https://analytics.tiktok.com",
+  "https://snap.licdn.com",
+  "https://www.clarity.ms",
+  "https://scripts.clarity.ms",
+  "https://bat.bing.com",
+  "https://s.pinimg.com",
+  "https://sc-static.net",
+  "https://static.hotjar.com",
+  "https://script.hotjar.com",
+  "https://js.hs-scripts.com",
+  "https://mc.yandex.ru",
+  "https://client.crisp.chat",
+  "https://embed.tawk.to",
+].join(" ");
+const marketingConnectHosts = [
+  "https://*.google-analytics.com",
+  "https://*.analytics.google.com",
+  "https://*.googletagmanager.com",
+  "https://www.google.com",
+  "https://googleads.g.doubleclick.net",
+  "https://www.googleadservices.com",
+  "https://www.facebook.com",
+  "https://connect.facebook.net",
+  "https://analytics.tiktok.com",
+  "https://*.tiktok.com",
+  "https://px.ads.linkedin.com",
+  "https://*.clarity.ms",
+  "https://bat.bing.com",
+  "https://ct.pinterest.com",
+  "https://*.hotjar.com",
+  "https://*.hotjar.io",
+  "https://tr.snapchat.com",
+  "https://mc.yandex.ru",
+].join(" ");
+const marketingFrameHosts = "https://www.googletagmanager.com https://td.doubleclick.net https://www.facebook.com https://*.hotjar.com";
 
 /**
  * Content Security Policy.
  * A static policy keeps every marketing page statically renderable
  * (nonce-based CSP forces dynamic rendering). Inline scripts are limited
- * to Next.js' own bootstrap, JSON-LD blocks and the consent-gated analytics loader.
+ * to Next.js' own bootstrap, JSON-LD blocks and admin-configured marketing tags.
  */
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${gaScript}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${marketingScriptHosts}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data: https://fonts.gstatic.com",
-  "connect-src 'self'" + (isDev ? " ws:" : "") + gaConnect,
-  `frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com${gaFrame}`,
+  `connect-src 'self'${isDev ? " ws:" : ""} ${marketingConnectHosts}`,
+  `frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com ${marketingFrameHosts}`,
   "media-src 'self' https:",
   "object-src 'none'",
   "base-uri 'self'",

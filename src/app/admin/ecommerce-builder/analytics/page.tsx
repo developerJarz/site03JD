@@ -3,6 +3,7 @@ import { BarList, ColumnChart } from "@/components/admin/charts";
 import { Card, EmptyState, PageHeader, StatCard } from "@/components/admin/ui";
 import { analyticsEnabled } from "@/lib/analytics";
 import { requirePermission } from "@/lib/auth/session";
+import { getSiteSettings } from "@/lib/data/public";
 import { isDbConfigured } from "@/lib/db/connect";
 import { getBuilderStats } from "@/lib/ecommerce-builder/admin-data";
 import { ORDER_STATUS_META } from "@/lib/ecommerce-builder/constants";
@@ -28,7 +29,14 @@ export default async function BuilderAnalyticsPage() {
       </>
     );
   }
-  const s = await getBuilderStats();
+  const [s, siteSettings] = await Promise.all([getBuilderStats(), getSiteSettings()]);
+  const trackingActive =
+    analyticsEnabled ||
+    Boolean(
+      siteSettings.marketing.enabled &&
+        (siteSettings.marketing.gaMeasurementIds.some((t) => t.enabled && t.id.trim()) ||
+          siteSettings.marketing.gtmTags.some((t) => t.enabled && t.id.trim())),
+    );
 
   return (
     <>
@@ -57,9 +65,9 @@ export default async function BuilderAnalyticsPage() {
 
       <Card title="Page visits" className="mt-6">
         <p className="text-sm leading-relaxed text-mist-600">
-          {analyticsEnabled
-            ? "Visits and funnel steps are tracked in Google Analytics (with visitor consent): builder_template_selected, builder_quote_created and generate_lead (form: ecommerce_builder). View them in GA4 → Reports → Engagement → Events."
-            : "Visit tracking isn’t configured. Set NEXT_PUBLIC_GA_ID (or NEXT_PUBLIC_GTM_ID) to record visits and the builder events builder_template_selected, builder_quote_created and generate_lead in Google Analytics. The builder doesn’t store visit counts itself."}
+          {trackingActive
+            ? "Visits and funnel steps are tracked via Google Analytics / GTM: builder_template_selected, builder_quote_created and generate_lead (form: ecommerce_builder). Manage all tags in Admin → SEO → Marketing & tags."
+            : "Visit tracking isn’t configured. Enable GA4 or Google Tag Manager in Admin → SEO → Marketing & tags to record visits and builder conversion events."}
         </p>
       </Card>
     </>

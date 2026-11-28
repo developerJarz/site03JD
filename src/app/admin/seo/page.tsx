@@ -27,6 +27,12 @@ export default async function GlobalSeoPage() {
           <GlobalSeoForm initial={settings.seo} />
         </Card>
         <div className="space-y-6">
+          <Card title="Marketing & tracking tags">
+            <p className="text-sm text-mist-600">Manage Google Tag Manager, GA4, Google Ads, Meta Pixel, TikTok Pixel, Search Console and custom head/body scripts in one place.</p>
+            <Link href="/admin/seo/marketing" className="mt-4 inline-block text-sm font-medium text-brand-700 hover:underline">
+              Open Marketing &amp; tags panel →
+            </Link>
+          </Card>
           <Card title="Generated files">
             <ul className="space-y-3 text-sm">
               {FILES.map((f) => (

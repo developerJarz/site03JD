@@ -174,7 +174,7 @@ export function Footer({ settings, services, industries }: { settings: SiteSetti
                 Sitemap
               </Link>
             </li>
-            {analyticsEnabled && (
+            {(settings.marketing.requireConsent || analyticsEnabled) && (
               <li>
                 <CookieSettingsButton className="hover:text-white" />
               </li>

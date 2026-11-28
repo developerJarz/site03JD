@@ -251,6 +251,49 @@ export interface Office {
   hidePage?: boolean;
 }
 
+export interface MarketingTagItem {
+  id: string;
+  label?: string;
+  enabled: boolean;
+}
+
+export interface MarketingGtmTag extends MarketingTagItem {
+  /** "standard": classic GTM container + noscript iframe. "gtag": direct gtm.js?id=... script + gtag init. */
+  mode: "standard" | "gtag";
+}
+
+export interface CustomTagSnippet {
+  id: string;
+  name: string;
+  placement: "head" | "body_start" | "body_end";
+  code: string;
+  enabled: boolean;
+}
+
+export interface MarketingSettings {
+  /** Master switch for all tracking scripts and pixels. */
+  enabled: boolean;
+  /** Skip running tracking code on /admin, /dashboard and auth pages. */
+  excludeAdminRoutes: boolean;
+  /** When enabled, tags wait until the visitor clicks "Allow analytics" on the cookie banner. */
+  requireConsent: boolean;
+  gtmTags: MarketingGtmTag[];
+  gaMeasurementIds: MarketingTagItem[];
+  googleAdsIds: MarketingTagItem[];
+  metaPixels: MarketingTagItem[];
+  tiktokPixels: MarketingTagItem[];
+  linkedinPartnerIds: MarketingTagItem[];
+  clarityIds: MarketingTagItem[];
+  /** Extra ownership verification meta tags (Google Search Console & Bing live on seo.* and stay synced). */
+  verifications: {
+    metaDomain?: string;
+    pinterest?: string;
+    yandex?: string;
+    tiktok?: string;
+  };
+  customSnippets: CustomTagSnippet[];
+}
+
 export interface SiteSettings {
   general: { siteName: string; tagline: string; description: string; foundedYear: number };
   contact: {
@@ -276,6 +319,7 @@ export interface SiteSettings {
     /** SEO overrides for built-in pages, keyed by path (e.g. "/about", "/locations/dhaka"). */
     pages?: Record<string, SeoFields>;
   };
+  marketing: MarketingSettings;
   email: { notifyOnLead: boolean; adminRecipients: string[] };
   security: { allowRegistration: boolean };
   branding: { logo: string; mark: string };

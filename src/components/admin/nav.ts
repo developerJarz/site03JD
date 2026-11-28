@@ -76,9 +76,10 @@ export const ADMIN_NAV: AdminNavGroup[] = [
   },
   { label: "Media", items: [{ label: "Media library", href: "/admin/media", icon: "image", permission: "media:manage" }] },
   {
-    label: "SEO",
+    label: "SEO & Marketing",
     items: [
       { label: "Global SEO", href: "/admin/seo", icon: "globe", permission: "seo:global" },
+      { label: "Marketing & tags", href: "/admin/seo/marketing", icon: "code-2", permission: "seo:global" },
       { label: "Page SEO", href: "/admin/seo/pages", icon: "search", permission: "seo:page" },
     ],
   },

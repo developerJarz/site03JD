@@ -38,7 +38,7 @@ export default async function MarketingLayout({ children }: { children: React.Re
       </main>
       <Footer settings={settings} services={services} industries={industries} />
       <WhatsAppFloat number={settings.contact.whatsapp} intlPaths={intlPaths} />
-      <Analytics />
+      <Analytics marketing={settings.marketing} />
     </>
   );
 }

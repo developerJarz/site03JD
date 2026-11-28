@@ -1,12 +1,10 @@
 /**
- * Consent-gated analytics (GA4 or Google Tag Manager), configured purely by
- * public env vars — nothing is loaded when neither is set:
+ * Conversion & click event dispatcher.
  *
- *   NEXT_PUBLIC_GA_ID   GA4 measurement ID (G-XXXXXXX)
- *   NEXT_PUBLIC_GTM_ID  GTM container ID (GTM-XXXXXXX) — takes precedence over GA_ID
- *
- * Tags load only after the visitor accepts analytics cookies in the consent
- * banner. Events fired before that (or after a decline) are dropped.
+ * Works with both admin-managed tags (GTM, GA4, Google Ads, Meta Pixel,
+ * TikTok Pixel) and optional env-only tags (`NEXT_PUBLIC_GA_ID` /
+ * `NEXT_PUBLIC_GTM_ID`). When consent mode is active, events are dropped until
+ * the visitor accepts analytics cookies.
  */
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID?.trim() || "";
 export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim() || "";
@@ -17,7 +15,14 @@ export const CONSENT_EVENT = "jd:consent";
 export type Consent = "granted" | "denied";
 
 type Params = Record<string, string | number | boolean | undefined>;
-type DataLayerWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
+type AnalyticsWindow = Window & {
+  dataLayer?: unknown[];
+  gtag?: (...args: unknown[]) => void;
+  fbq?: (...args: unknown[]) => void;
+  ttq?: { track?: (event: string, data?: Params) => void };
+  __jdConsentRequired?: boolean;
+  __jdSkipTracking?: boolean;
+};
 
 export function readConsent(): Consent | null {
   try {
@@ -37,11 +42,37 @@ export function saveConsent(value: Consent) {
   window.dispatchEvent(new CustomEvent<Consent>(CONSENT_EVENT, { detail: value }));
 }
 
-/** Sends a conversion event: `generate_lead`, `click_call`, `click_whatsapp`… No-op without consent. */
+/** Sends a conversion event: `generate_lead`, `click_call`, `click_whatsapp`… */
 export function track(event: string, params: Params = {}) {
-  if (typeof window === "undefined" || !analyticsEnabled || readConsent() !== "granted") return;
-  const w = window as DataLayerWindow;
+  if (typeof window === "undefined") return;
+  const w = window as AnalyticsWindow;
+  if (w.__jdSkipTracking) return;
+
+  const consentRequired = w.__jdConsentRequired ?? analyticsEnabled;
+  if (consentRequired && readConsent() !== "granted") return;
+
+  const hasTargets = Boolean(analyticsEnabled || w.dataLayer || w.gtag || w.fbq || w.ttq);
+  if (!hasTargets) return;
+
   const clean = Object.fromEntries(Object.entries(params).filter(([, v]) => v !== undefined && v !== ""));
-  if (GTM_ID) (w.dataLayer ??= []).push({ event, ...clean });
-  else w.gtag?.("event", event, clean);
+
+  if (GTM_ID || (Array.isArray(w.dataLayer) && !w.gtag)) {
+    (w.dataLayer ??= []).push({ event, ...clean });
+  } else if (w.gtag) {
+    w.gtag("event", event, clean);
+  } else if (w.dataLayer) {
+    w.dataLayer.push({ event, ...clean });
+  }
+
+  if (w.fbq) {
+    if (event === "generate_lead") w.fbq("track", "Lead", clean);
+    else if (event === "click_call" || event === "click_whatsapp") w.fbq("track", "Contact", clean);
+    else w.fbq("trackCustom", event, clean);
+  }
+
+  if (w.ttq?.track) {
+    if (event === "generate_lead") w.ttq.track("SubmitForm", clean);
+    else if (event === "click_call" || event === "click_whatsapp") w.ttq.track("Contact", clean);
+    else w.ttq.track(event, clean);
+  }
 }
