@@ -104,11 +104,11 @@ export const CITIES: City[] = [
     geo: { lat: 32.7767, lng: -96.797 } },
   { id: 'miami', slug: 'miami-fl', name: 'Miami', state: 'Florida', stateCode: 'FL', region: 'South Florida',
     title: 'Miami SEO Company, Google Ads & Web Design | Jarz Digital',
-    description: 'Local SEO services in Miami, FL. We ranked a Miami car customization shop #1 on Google Maps. Google Ads and web design that bring calls. Free audit.',
+    description: 'Local SEO services in Miami, FL. Google Ads, AI agents and web design that bring calls from nearby customers. Free audit.',
     h1: 'Local SEO services, Google Ads and web design in Miami',
     kicker: 'Miami, FL · Local SEO · Google Ads · Web design',
     intro: [
-      'We helped a Miami auto body and car customization shop reach the number one spot on Google for "car customization Miami", ahead of competitors with far more reviews. The same local SEO system works for any Miami business that depends on nearby customers.',
+      'Jarz Digital helps Miami businesses that depend on nearby customers get found on Google Maps. We work with auto shops, restaurants, clinics, med spas and home services across Miami-Dade and Broward.',
       'Miami is a fast, mobile-first market where people search, compare a few reviews and call within minutes. Our local SEO services in Miami, together with Google Ads, AI agents and web design, make sure your business is the one they find, trust and call.',
     ],
     market: [
@@ -118,9 +118,8 @@ export const CITIES: City[] = [
     ],
     areas: ['Miami', 'Miami Beach', 'Brickell', 'Coral Gables', 'Hialeah', 'Doral', 'Kendall', 'Homestead', 'Miami Gardens', 'North Miami', 'Aventura', 'Fort Lauderdale'],
     calcCat: 'autobody',
-    proof: { img: '/img/miami-car-customization-google-maps-1st-place.jpg', alt: 'Google Maps results for "car customization miami" showing a Jarz Digital client in first place', caption: '"car customization miami": our client ranks first of all Miami businesses (client name hidden).', width: 1600, height: 975 },
     faq: [
-      { q: 'Can you get my Miami business into the Google Maps top 3?', a: 'That is exactly what our local SEO work targets. Results depend on competition and your location, but our Miami client reached number one for its main search. We show you where you rank today in a free audit.' },
+      { q: 'Can you get my Miami business into the Google Maps top 3?', a: 'That is exactly what our local SEO work targets. Results depend on competition and your location. We show you where you rank today in a free audit.' },
       { q: 'Do you manage Google Ads for Miami businesses?', a: 'Yes. We run Search Ads and Local Services Ads targeted by neighborhood, with call tracking so you can see which areas bring customers.' },
       { q: 'Do you build websites for Miami companies?', a: 'Yes. We design fast, mobile-first websites with click-to-call and booking, built to rank for Miami searches from day one.' },
     ],
@@ -128,23 +127,22 @@ export const CITIES: City[] = [
     geo: { lat: 25.7617, lng: -80.1918 } },
   { id: 'baltimore', slug: 'baltimore-md', name: 'Baltimore', state: 'Maryland', stateCode: 'MD', region: 'Baltimore metro',
     title: 'Baltimore SEO Company & Web Design Agency | Jarz Digital',
-    description: 'Baltimore SEO company and web design agency. We ranked a Baltimore seafood restaurant #1 on Google Maps. Local SEO and Google Ads in Baltimore, MD.',
+    description: 'Baltimore SEO company and web design agency. Local SEO, Google Ads and websites that bring calls and orders to Baltimore, MD businesses.',
     h1: 'Baltimore SEO company and web design agency',
     kicker: 'Baltimore, MD · Local SEO · Web design · Google Ads',
     intro: [
-      'A family-run steamed crab carry-out we work with ranks number one on Google for "steamed crab shop Baltimore", above a competitor with more reviews and above a paid listing. We built its website, manage its Google presence and run its social content.',
+      'Jarz Digital works with Baltimore restaurants, contractors, clinics and local shops. We build fast websites, manage Google Business Profiles and run social content and ads that bring in customers.',
       'Baltimore customers are loyal to the places they find first. As a Baltimore SEO company and web design agency, we help businesses reach the Google Maps top 3 for their neighborhood and stay there, bringing steady calls and orders year after year.',
     ],
     market: [
       { h: 'Neighborhood searches matter', p: 'People search "near me" from Fells Point, Canton, Federal Hill and the suburbs. We optimize your Google Business Profile and pages for the areas you serve.' },
-      { h: 'Restaurants and local services', p: 'From seafood and restaurants to contractors and clinics, we combine Google Maps rankings, a fast website and social media so customers find you and come back.' },
-      { h: 'Seasonal peaks', p: 'Crab season, holidays and summer bring spikes in searches. We plan content and ads ahead of the busy months so you capture the demand.' },
+      { h: 'Restaurants and local services', p: 'From restaurants and contractors to clinics and shops, we combine Google Maps rankings, a fast website and social media so customers find you and come back.' },
+      { h: 'Seasonal peaks', p: 'Summer, the holidays and big events in the city bring spikes in searches. We plan content and ads ahead of the busy months so you capture the demand.' },
     ],
     areas: ['Baltimore', 'Fells Point', 'Canton', 'Federal Hill', 'Towson', 'Dundalk', 'Glen Burnie', 'Catonsville', 'Columbia', 'Ellicott City', 'Essex', 'Pikesville'],
     calcCat: 'plumbing',
-    proof: { img: '/img/baltimore-steamed-crab-shop-google-maps-1st-place.jpg', alt: 'Google results for "steamed crab shop baltimore" showing a Jarz Digital client ranked first above a sponsored listing', caption: '"steamed crab shop baltimore": our client ranks first, above a paid listing (client name hidden).', width: 1600, height: 1054 },
     faq: [
-      { q: 'Do you work with Baltimore restaurants?', a: 'Yes. Our Baltimore seafood client ranks first for its main search. We handle Google Business Profile, website, reviews and social media for restaurants and food businesses.' },
+      { q: 'Do you work with Baltimore restaurants?', a: 'Yes. We handle Google Business Profile, website, reviews and social media for restaurants and food businesses.' },
       { q: 'How long until my Baltimore business ranks on Google Maps?', a: 'Most businesses see movement in 2 to 3 months and stronger results by month 6. Competition in your neighborhood and your review count both affect the timeline.' },
       { q: 'Can you redesign the current website of my Baltimore business?', a: 'Yes. We rebuild slow or outdated sites into fast, mobile-friendly websites without losing the rankings you already have.' },
     ],
@@ -183,8 +181,6 @@ export const HOME = {
 }
 
 export const PROOF = [
-  { img: '/img/miami-car-customization-google-maps-1st-place.jpg', alt: 'Google Maps results for "car customization miami" with a Jarz Digital client ranked first', city: 'Miami, FL', search: 'car customization miami', note: 'Ranked above a competitor with 1,500+ reviews', width: 1600, height: 975 },
-  { img: '/img/baltimore-steamed-crab-shop-google-maps-1st-place.jpg', alt: 'Google results for "steamed crab shop baltimore" with a Jarz Digital client ranked first above a sponsored listing', city: 'Baltimore, MD', search: 'steamed crab shop baltimore', note: 'Ranked above a 3,500-review competitor and a paid ad', width: 1600, height: 1054 },
   { img: '/img/london-removal-company-google-maps-1st-place.jpg', alt: 'Google Maps results for "removal company in london" with a Jarz Digital client ranked first', city: 'London, UK', search: 'removal company in london', note: 'Ranked above every competitor and the sponsored ad', width: 1600, height: 986 },
 ]
 

@@ -24,12 +24,6 @@
     ]
   },
   {
-    "to": "work/cravin-crabs-web.webp",
-    "from": [
-      "wp-content/uploads/2025/06/cravin-crabs-baltimore-jarz-digital.webp"
-    ]
-  },
-  {
     "to": "work/doorstep-spa-web.webp",
     "from": [
       "wp-content/uploads/2025/06/doorstep-spa-jarz-digital.webp"
@@ -39,12 +33,6 @@
     "to": "work/fire-wood-web.webp",
     "from": [
       "wp-content/uploads/2025/06/fire-wood-jarz-digital.webp"
-    ]
-  },
-  {
-    "to": "work/pride-customizing-web.webp",
-    "from": [
-      "wp-content/uploads/2025/06/pride-car-miami-jarz-digital.webp"
     ]
   },
   {
@@ -66,21 +54,9 @@
     ]
   },
   {
-    "to": "work/cravin-crabs-management.webp",
-    "from": [
-      "wp-content/uploads/2025/06/cravin-crabs-business-management-jarz-digital-01-1.webp"
-    ]
-  },
-  {
     "to": "work/creative-tree-management.webp",
     "from": [
       "wp-content/uploads/2025/06/creative-tree-business-management-jarz-digital-04-1.webp"
-    ]
-  },
-  {
-    "to": "work/pride-customizing-management.webp",
-    "from": [
-      "wp-content/uploads/2025/06/pride-car-customizing-miami-business-management-jarz-digital-03-1.webp"
     ]
   },
   {
@@ -99,12 +75,6 @@
     "to": "work/yonge-rehab-management.webp",
     "from": [
       "wp-content/uploads/2025/06/yonge-rehab-business-management-jarz-digital-02-1.webp"
-    ]
-  },
-  {
-    "to": "work/cravin-crabs-social.webp",
-    "from": [
-      "wp-content/uploads/2025/06/cravin-crabs-social-media-marketing-jarz-digital-01.webp"
     ]
   },
   {
@@ -132,21 +102,9 @@
     ]
   },
   {
-    "to": "work/cravin-crabs-seo.webp",
-    "from": [
-      "wp-content/uploads/2025/07/cravin-crabs-SEO-ranking-jarz-digital-02.webp"
-    ]
-  },
-  {
     "to": "work/creative-tree-seo.webp",
     "from": [
       "wp-content/uploads/2025/07/creative-tree-SEO-ranking-jarz-digital-03.webp"
-    ]
-  },
-  {
-    "to": "work/pride-customizing-seo.webp",
-    "from": [
-      "wp-content/uploads/2025/07/pride-car-customizing-SEO-ranking-jarz-digital-04.webp"
     ]
   },
   {
@@ -156,21 +114,9 @@
     ]
   },
   {
-    "to": "work/cravin-crabs-seo-2.png",
-    "from": [
-      "wp-content/uploads/2025/07/cravin-crabs-2-SEO-ranking-jarz-digital-04.png"
-    ]
-  },
-  {
     "to": "before-after/rides-on-time.png",
     "from": [
       "wp-content/uploads/2025/07/before-after-image-JD-airport-transfer-min.png"
-    ]
-  },
-  {
-    "to": "before-after/cravin-crabs.png",
-    "from": [
-      "wp-content/uploads/2025/07/before-after-image-JD-cravin-crabs-min.png"
     ]
   },
   {

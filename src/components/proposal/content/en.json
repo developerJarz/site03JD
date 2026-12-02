@@ -318,8 +318,8 @@
  },
  "rank": {
   "eyebrow": "04 · Rankings we've achieved",
-  "title": "#1 on Google in three countries",
-  "intro": "These are live Google results for real clients. Each one is in the top spot of the map results for its main search, ahead of competitors with more reviews and ahead of paid ads. Names and contact details are blurred for privacy.",
+  "title": "#1 on Google Maps in London",
+  "intro": "This is a live Google result for a real client. It holds the top spot in the map results for its main search, ahead of every competitor and the paid ad. Names and contact details are blurred for privacy.",
   "head": [
    "Business type",
    "City",
@@ -328,20 +328,6 @@
    "What it shows"
   ],
   "rows": [
-   [
-    "Auto body & car customizing",
-    "Miami, USA",
-    "car customization miami",
-    "<span class='pill green'>#1</span> 5.0★ · 255 reviews",
-    "Ranked above a competitor with 1,500+ reviews"
-   ],
-   [
-    "Seafood restaurant",
-    "Baltimore, USA",
-    "steamed crab shop baltimore",
-    "<span class='pill green'>#1</span> 4.5★ · 2,100 reviews",
-    "Ranked above a competitor with 3,500 reviews and a paid listing"
-   ],
    [
     "Removal company",
     "London, UK",
@@ -369,9 +355,7 @@
   "ctr_src": "Source: First Page Sage, Google click-through rates by position, 2026.",
   "ctr_note": "The top three map spots take almost 40% of all clicks. The #1 spot alone gets about 15%. That's where we put our clients.",
   "shots_h": "Live Google results (names blurred)",
-  "cap1": "“car customization miami”: our client is #1 of all businesses in Miami.",
-  "cap2": "“steamed crab shop baltimore”: #1, above a paid listing.",
-  "cap3": "“removal company in london”: #1 in the London map results."
+  "cap": "“removal company in london”: #1 in the London map results."
  },
  "market": {
   "eyebrow": "05 · Bangladesh market analysis",
@@ -399,7 +383,7 @@
   "platforms": [
    [
     "Facebook",
-    60.0
+    60
    ],
    [
     "TikTok (18+)",

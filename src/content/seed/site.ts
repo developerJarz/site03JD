@@ -277,7 +277,6 @@ export const growthProcess = [
 
 /** Before & after redesign showcase from the original homepage. */
 export const beforeAfterShowcase = [
-  { project: "cravin-crabs", client: "Cravin’ Crabs", image: "/images/before-after/cravin-crabs.png" },
   { project: "rides-on-time", client: "Rides On Time", image: "/images/before-after/rides-on-time.png" },
   { project: "yonge-rehab", client: "Yonge Rehab", image: "/images/before-after/yonge-rehab.png" },
   { project: "puff-picks", client: "Puff Picks", image: "/images/before-after/puff-picks.png" },

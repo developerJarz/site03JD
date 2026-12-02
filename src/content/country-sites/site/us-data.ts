@@ -27,8 +27,8 @@ export const US_DATA: SiteData = {
   heroExample: { cat: 'plumbing', label: 'Example: plumbing company, $1,500/month ads' },
   allLabel: 'All of the USA', allSub: 'Canada and the UK too',
   results: {
-    title: '#1 on Google Maps in Miami, Baltimore and London',
-    lead: 'Live Google results for real clients. Each one ranks first for its main search, ahead of competitors with more reviews and ahead of paid ads. Client names are hidden for privacy.',
+    title: '#1 on Google Maps in London',
+    lead: 'A live Google result for a real client. It ranks first for its main search, ahead of every competitor and the paid ad. The client name is hidden for privacy.',
     proof: PROOF.map((p) => ({ ...p, badge: `#1 · ${p.city}` })),
     strip: [['$122,458', 'online sales for an e-commerce store we work with, in its first 7.5 months'], ['1,859', 'orders in the same period'], ['4×', 'monthly sales growth from month 1 to month 7'], ['0', 'refunds']],
   },

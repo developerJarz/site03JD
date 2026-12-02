@@ -174,7 +174,7 @@ export function MediaPicker({ open, onClose, onPick }: { open: boolean; onClose:
           <label htmlFor="media-url" className="mb-1.5 block text-sm font-medium text-ink-800">
             Image path or URL
           </label>
-          <input id="media-url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="/images/work/cravin-crabs-web.webp" className="h-11 w-full rounded-xl border border-mist-200 px-3 text-sm outline-none focus:border-brand-500" />
+          <input id="media-url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="/images/work/rides-on-time-web.webp" className="h-11 w-full rounded-xl border border-mist-200 px-3 text-sm outline-none focus:border-brand-500" />
           <p className="mt-2 text-xs text-mist-500">Use a path under /images (migrated site assets) or /media, or a full https:// URL from an allowed host.</p>
         </div>
       )}

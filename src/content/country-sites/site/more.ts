@@ -82,8 +82,6 @@ export const PROCESS: [string, string][] = [
 ]
 
 export const CASES = [
-  { h: 'Auto body and car customization shop, Miami, Florida', p: 'The shop competed against larger businesses with many more reviews. We built a high-contrast website, optimized its Google Business Profile and managed ongoing local SEO. It now ranks first among Miami businesses for "car customization Miami", ahead of a competitor with more than 1,500 reviews.' },
-  { h: 'Family-run seafood carry-out, Baltimore, Maryland', p: 'We designed a new website, manage the Google presence and create social media content. The business ranks first for "steamed crab shop Baltimore", above a competitor with about 3,500 reviews and above a paid listing.' },
   { h: 'Removal company, London, United Kingdom', p: 'Through local SEO and Google Business Profile optimization, the company reached the first position in the London map results for "removal company in London", above every competitor and the sponsored ad.' },
   { h: 'E-commerce delivery store, United States', p: 'Starting from launch, the store reached $122,458 in online sales and 1,859 orders in its first seven and a half months. Monthly sales grew about four times between month one and month seven, with no refunds.' },
 ]

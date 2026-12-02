@@ -5,8 +5,6 @@ import { Bars, HBars, Gantt } from './charts'
 import { Check, CountUp, Html, Reveal, SectionHead, Table, Zoom } from './ui'
 import proof1 from '../assets/proof-1.png'
 import proof2 from '../assets/proof-2.png'
-import rank1 from '../assets/rank-1.jpg'
-import rank2 from '../assets/rank-2.jpg'
 import rank3 from '../assets/rank-3.jpg'
 
 export type C = typeof en
@@ -101,8 +99,8 @@ export function Results({ c }: P) {
           <div className="card"><h3>{r.ctr_h}</h3><p className="sub">{r.ctr_label}</p><HBars items={r.ctr as [string, number][]} max={16} unit="%" /><p className="src">{r.ctr_src}</p></div>
           <p className="note big">{r.ctr_note}</p>
         </div>
-        <div className="grid g3 shots">
-          <Zoom image={rank1} alt={r.cap1} caption={r.cap1} /><Zoom image={rank2} alt={r.cap2} caption={r.cap2} /><Zoom image={rank3} alt={r.cap3} caption={r.cap3} />
+        <div className="grid g2 shots">
+          <Zoom image={rank3} alt={r.cap} caption={r.cap} />
         </div>
       </section>
     </>
